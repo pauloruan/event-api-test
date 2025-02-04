@@ -3,13 +3,15 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { EventModule } from './event/event.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
     EventModule,
     MongooseModule.forRoot(
-      `mongodb+srv://ruanpr182:2tQb3JRIf9KFIeld@coverage.r7yqx.mongodb.net/?retryWrites=true&w=majority&appName=coverage`,
+      `mongodb+srv://${process.env.DB_HOST}:${process.env.DB_PASSWORD}@${process.env.DB_NAME}/?retryWrites=true&w=majority&appName=${process.env.DB_APP_NAME}`,
     ),
+    ConfigModule.forRoot(),
   ],
   controllers: [AppController],
   providers: [AppService],
